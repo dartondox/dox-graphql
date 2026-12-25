@@ -98,40 +98,205 @@ class _$CreatePostDtoDto extends DtoSchema<CreatePostDto>
 
   @override
   CreatePostDto? readObject(JsonBodyReader $reader, DtoState state) {
-    const List<Object> path = <Object>[];
-    Object? title = undefined;
+    String? title;
     Object? body = undefined;
     Object? status = undefined;
-    for (
-      int $at = $reader.firstKey(_jsonKeys);
-      $at != JsonKeys.end;
-      $at = $reader.nextKey(_jsonKeys, $at)
-    ) {
-      switch ($at) {
-        case 0:
-          title = state.string($reader.string(), path, 'title', _messages);
-        case 1:
-          body = state.string($reader.string(), path, 'body', _messages);
-        case 2:
-          status = state.enumName(
-            $reader.string(),
-            path,
-            'status',
-            _messages,
-            const <String>['draft', 'published'],
-          );
-          if (status is String) {
-            status = switch (status) {
-              'draft' => PostStatus.draft,
-              _ => PostStatus.published,
-            };
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.wordAt($p) == 0x3a22656c74697422 &&
+          $reader.wordAt($p + 1) == 0x203a22656c746974) {
+        $p += 9;
+      } else if ($reader.wordAt($p) == 0x3a22656c74697422) {
+        $p += 8;
+      } else {
+        break inOrder;
+      }
+      if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+        title = $reader.textAt($p + 1);
+        $p = $reader.to;
+      } else {
+        $reader.here = $p;
+        title = _read0($reader, state);
+        $p = $reader.here;
+      }
+      $last = 1;
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x3a2279646f62222c) {
+          $p += 8;
+        } else if ($reader.wordAt($p) == 0x2279646f6222202c &&
+            $reader.wordAt($p + 2) == 0x203a2279646f6222) {
+          $p += 10;
+        }
+        if ($p != $key) {
+          if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+            body = $reader.textAt($p + 1);
+            $p = $reader.to;
+          } else {
+            $reader.here = $p;
+            body = _read1($reader, state);
+            $p = $reader.here;
           }
-          if (status is Invalid) $reader.giveUp();
+          $last = 2;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x737574617473222c &&
+            $reader.wordAt($p + 2) == 0x3a22737574617473) {
+          $p += 10;
+        } else if ($reader.wordAt($p) == 0x757461747322202c &&
+            $reader.wordAt($p + 4) == 0x203a227375746174) {
+          $p += 12;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          status = _read2($reader, state);
+          $p = $reader.here;
+          $last = 3;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, title, body, status);
+    }
+    return _readRest($reader, state, $last, $p, title, body, status);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static CreatePostDto? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    String? title,
+    Object? body,
+    Object? status,
+  ) {
+    _$CreatePostDtoDraft $o = _$CreatePostDtoDraft()
+      ..title = title
+      ..body = body
+      ..status = status;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x3a22656c74697422) {
+            int $at = $reader.spaceAt($p + 8);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.title = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 1;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
+        case 1:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a2279646f6222) {
+            int $at = $reader.spaceAt($p + 7);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.body = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 2;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            } else {
+              $reader.here = $at;
+              $o.body = _read1($reader, state);
+              $p = $reader.here;
+              $last = 2;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x2273757461747322 &&
+              $reader.wordAt($p + 1) == 0x3a22737574617473) {
+            int $at = $reader.spaceAt($p + 9);
+            $reader.here = $at;
+            $o.status = _read2($reader, state);
+            $p = $reader.here;
+            $last = 3;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.title = _read0($reader, state);
+        case 1:
+          $o.body = _read1($reader, state);
+        case 2:
+          $o.status = _read2($reader, state);
         default:
           $reader.skip();
       }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
     }
+    return _make($reader, state, $o.title, $o.body, $o.status);
+  }
+
+  static String _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? title;
+    title = state.string($reader.string(), path, 'title', _messages);
     if (title == null || title is Undefined) $reader.giveUp();
+
+    return title as String;
+  }
+
+  static Object? _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? body;
+    body = state.string($reader.string(), path, 'body', _messages);
+
+    return body;
+  }
+
+  static Object? _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? status;
+    status = state.enumName(
+      $reader.string(),
+      path,
+      'status',
+      _messages,
+      const <String>['draft', 'published'],
+    );
+    if (status is String) {
+      status = switch (status) {
+        'draft' => PostStatus.draft,
+        _ => PostStatus.published,
+      };
+    }
+    if (status is Invalid) $reader.giveUp();
+
+    return status;
+  }
+
+  @pragma('vm:prefer-inline')
+  static CreatePostDto? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? title,
+    Object? body,
+    Object? status,
+  ) {
+    const List<Object> path = <Object>[];
+    if (title == null) $reader.giveUp();
     $reader.end();
     int issuesBefore = state.issues.length;
     if (title is String) {
@@ -193,6 +358,7 @@ class _$CreatePostDtoDto extends DtoSchema<CreatePostDto>
         },
         'status': <String, dynamic>{
           'type': <dynamic>['string', 'null'],
+          'title': 'PostStatus',
           'enum': <dynamic>['draft', 'published'],
         },
       },
@@ -233,4 +399,11 @@ void $writeCreatePostDto(CreatePostDto dto, JsonWriter writer) {
   writer.run(_$CreatePostDtoDto._statusKey);
   writer.string(dto.status?.name);
   writer.run(_$CreatePostDtoDto._end);
+}
+
+/// The values of a [CreatePostDto] while its JSON is read.
+final class _$CreatePostDtoDraft {
+  String? title;
+  Object? body = undefined;
+  Object? status = undefined;
 }

@@ -1,0 +1,718 @@
+{
+  "describe": 1,
+  "models": [
+    {
+      "name": "Account",
+      "table": "accounts",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/account/account.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "secret",
+          "column": "secret",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "docs",
+          "type": "HasMany",
+          "model": "Doc",
+          "foreign_key": "account_id",
+          "local_key": "id",
+          "defaults": [
+            "foreign_key",
+            "local_key"
+          ]
+        }
+      ],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": [
+        "id",
+        "name",
+        "docs"
+      ]
+    },
+    {
+      "name": "Article",
+      "table": "articles",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": true,
+      "file": "lib/app/models/article/article.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "column": "title",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "deletedAt",
+          "column": "deleted_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "user",
+          "type": "BelongsTo",
+          "model": "User",
+          "foreign_key": "user_id",
+          "local_key": "id",
+          "defaults": [
+            "foreign_key",
+            "local_key"
+          ]
+        }
+      ],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Comment",
+      "table": "comments",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/comment/comment.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "body",
+          "column": "body",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "postId",
+          "column": "post_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "post",
+          "type": "BelongsTo",
+          "model": "Post",
+          "foreign_key": "post_id",
+          "local_key": "id",
+          "defaults": [
+            "foreign_key",
+            "local_key"
+          ]
+        }
+      ],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Doc",
+      "table": "docs",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/doc/doc.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "column": "title",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "owner",
+          "column": "owner",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "accountId",
+          "column": "account_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "parentId",
+          "column": "parent_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "parent",
+          "type": "BelongsTo",
+          "model": "Doc",
+          "foreign_key": "parent_id",
+          "local_key": "id",
+          "defaults": [
+            "local_key"
+          ]
+        },
+        {
+          "name": "child",
+          "type": "HasOne",
+          "model": "Doc",
+          "foreign_key": "parent_id",
+          "local_key": "id",
+          "defaults": [
+            "local_key"
+          ]
+        }
+      ],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Image",
+      "table": "images",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/image/image.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "url",
+          "column": "url",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "imageableId",
+          "column": "imageable_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "imageableType",
+          "column": "imageable_type",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Member",
+      "table": "members",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/member/member.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "secret",
+          "column": "secret",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "profile",
+          "type": "HasOne",
+          "model": "Profile",
+          "foreign_key": "member_id",
+          "local_key": "id",
+          "defaults": [
+            "local_key"
+          ]
+        }
+      ],
+      "computed": [],
+      "scopes": [],
+      "hidden": [
+        "secret",
+        "profile"
+      ],
+      "visible": []
+    },
+    {
+      "name": "Note",
+      "table": "notes",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/note/note.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "column": "title",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Post",
+      "table": "posts",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/post/post.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "column": "title",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "body",
+          "column": "body",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "PostStatus",
+          "nullable": true
+        },
+        {
+          "name": "internalNote",
+          "column": "internal_note",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "user",
+          "type": "BelongsTo",
+          "model": "User",
+          "foreign_key": "user_id",
+          "local_key": "id",
+          "defaults": [
+            "foreign_key",
+            "local_key"
+          ]
+        },
+        {
+          "name": "comments",
+          "type": "HasMany",
+          "model": "Comment",
+          "foreign_key": "post_id",
+          "local_key": "id",
+          "defaults": [
+            "foreign_key",
+            "local_key"
+          ]
+        },
+        {
+          "name": "tags",
+          "type": "ManyToMany",
+          "model": "Tag",
+          "pivot_table": "post_tag",
+          "pivot_foreign_key": "post_id",
+          "pivot_related_foreign_key": "tag_id",
+          "local_key": "id",
+          "related_key": "id",
+          "defaults": [
+            "pivot_foreign_key",
+            "pivot_related_foreign_key",
+            "local_key",
+            "related_key"
+          ]
+        },
+        {
+          "name": "images",
+          "type": "MorphMany",
+          "model": "Image",
+          "morph_name": "imageable",
+          "type_column": "imageable_type",
+          "id_column": "imageable_id",
+          "local_key": "id",
+          "defaults": [
+            "type_column",
+            "id_column",
+            "local_key"
+          ]
+        }
+      ],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Profile",
+      "table": "profiles",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/profile/profile.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "bio",
+          "column": "bio",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "memberId",
+          "column": "member_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Tag",
+      "table": "tags",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/tag/tag.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "User",
+      "table": "users",
+      "primary_key": "id",
+      "timestamps": true,
+      "soft_deletes": false,
+      "file": "lib/app/models/user/user.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "password",
+          "column": "password",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "nullable": true
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "posts",
+          "type": "HasMany",
+          "model": "Post",
+          "foreign_key": "user_id",
+          "local_key": "id",
+          "defaults": [
+            "foreign_key",
+            "local_key"
+          ]
+        },
+        {
+          "name": "profile",
+          "type": "HasOne",
+          "model": "Profile",
+          "foreign_key": "user_id",
+          "local_key": "id",
+          "defaults": [
+            "foreign_key",
+            "local_key"
+          ]
+        },
+        {
+          "name": "articles",
+          "type": "HasMany",
+          "model": "Article",
+          "foreign_key": "user_id",
+          "local_key": "id",
+          "defaults": [
+            "foreign_key",
+            "local_key"
+          ]
+        }
+      ],
+      "computed": [],
+      "scopes": [],
+      "hidden": [
+        "password"
+      ],
+      "visible": []
+    }
+  ]
+}

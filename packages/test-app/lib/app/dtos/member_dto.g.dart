@@ -96,30 +96,141 @@ class _$MemberDtoDto extends DtoSchema<MemberDto>
 
   @override
   MemberDto? readObject(JsonBodyReader $reader, DtoState state) {
-    const List<Object> path = <Object>[];
-    Object? name = undefined;
+    String? name;
     Object? email = undefined;
-    for (
-      int $at = $reader.firstKey(_jsonKeys);
-      $at != JsonKeys.end;
-      $at = $reader.nextKey(_jsonKeys, $at)
-    ) {
-      switch ($at) {
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.wordAt($p) == 0x203a22656d616e22) {
+        $p += 8;
+      } else if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a22656d616e22) {
+        $p += 7;
+      } else {
+        break inOrder;
+      }
+      if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+        name = $reader.textAt($p + 1);
+        $p = $reader.to;
+      } else {
+        $reader.here = $p;
+        name = _read0($reader, state);
+        $p = $reader.here;
+      }
+      $last = 1;
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x226c69616d65222c &&
+            $reader.wordAt($p + 1) == 0x3a226c69616d6522) {
+          $p += 9;
+        } else if ($reader.wordAt($p) == 0x6c69616d6522202c &&
+            $reader.wordAt($p + 3) == 0x203a226c69616d65) {
+          $p += 11;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          email = _read1($reader, state);
+          $p = $reader.here;
+          $last = 2;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, name, email);
+    }
+    return _readRest($reader, state, $last, $p, name, email);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static MemberDto? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    String? name,
+    Object? email,
+  ) {
+    _$MemberDtoDraft $o = _$MemberDtoDraft()
+      ..name = name
+      ..email = email;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
         case 0:
-          name = state.string($reader.string(), path, 'name', _messages);
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a22656d616e22) {
+            int $at = $reader.spaceAt($p + 7);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.name = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 1;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
         case 1:
-          email = state.string(
-            $reader.string(),
-            path,
-            'email',
-            _messages,
-            trim: true,
-          );
+          if ($reader.wordAt($p) == 0x3a226c69616d6522) {
+            int $at = $reader.spaceAt($p + 8);
+            $reader.here = $at;
+            $o.email = _read1($reader, state);
+            $p = $reader.here;
+            $last = 2;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.name = _read0($reader, state);
+        case 1:
+          $o.email = _read1($reader, state);
         default:
           $reader.skip();
       }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
     }
+    return _make($reader, state, $o.name, $o.email);
+  }
+
+  static String _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? name;
+    name = state.string($reader.string(), path, 'name', _messages);
     if (name == null || name is Undefined) $reader.giveUp();
+
+    return name as String;
+  }
+
+  static Object? _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? email;
+    email = state.string(
+      $reader.string(),
+      path,
+      'email',
+      _messages,
+      trim: true,
+    );
+
+    return email;
+  }
+
+  @pragma('vm:prefer-inline')
+  static MemberDto? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? name,
+    Object? email,
+  ) {
+    const List<Object> path = <Object>[];
+    if (name == null) $reader.giveUp();
     $reader.end();
     int issuesBefore = state.issues.length;
     if (name is String) {
@@ -243,4 +354,10 @@ void $writeMemberDto(MemberDto dto, JsonWriter writer) {
   writer.run(_$MemberDtoDto._emailKey);
   writer.string(dto.email);
   writer.run(_$MemberDtoDto._end);
+}
+
+/// The values of a [MemberDto] while its JSON is read.
+final class _$MemberDtoDraft {
+  String? name;
+  Object? email = undefined;
 }
