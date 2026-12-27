@@ -1,3 +1,8 @@
+## Unreleased
+
+- Faster: the package now uses the JSON code of `dox_convert`, which is faster than `dart:convert`. The results and the errors do not change.
+- This package now depends on `dox_convert`.
+
 ## 0.0.2
 
 - A query with many fields is faster and uses less memory. The engine
