@@ -1,7 +1,3 @@
-## Unreleased
-
-- The package accepts dox_graphql 0.1.0.
-
 ## 0.0.1
 
 - Reads the operation annotations of a model: `@GraphQLAll`,
