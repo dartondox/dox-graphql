@@ -8,7 +8,7 @@ part of 'user.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class UserGenerator extends Model<User> {
+class UserGenerator extends Model<User> implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -191,5 +191,75 @@ class UserGenerator extends Model<User> {
       ..createdAt = o.createdAt
       ..updatedAt = o.updatedAt;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != User) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    User instance = this as User;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('name')) {
+      w.key('name');
+      w.string(instance.name);
+    }
+    if (all || !hide.contains('password')) {
+      w.key('password');
+      w.string(instance.password);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.dateTime(instance.createdAt);
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.dateTime(instance.updatedAt);
+    }
+    List<String> preload = getPreload();
+    if (preload.contains('posts') && (all || !hide.contains('posts'))) {
+      w.key('posts');
+      w.value(instance.posts);
+    }
+    if (preload.contains('profile') && (all || !hide.contains('profile'))) {
+      w.key('profile');
+      w.value(instance.profile);
+    }
+    if (preload.contains('articles') && (all || !hide.contains('articles'))) {
+      w.key('articles');
+      w.value(instance.articles);
+    }
+    w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != User || hide.contains(key)) {
+      return missing;
+    }
+    User instance = this as User;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'name':
+        return instance.name;
+      case 'password':
+        return instance.password;
+      case 'created_at':
+        return instance.createdAt?.toIso8601String();
+      case 'updated_at':
+        return instance.updatedAt?.toIso8601String();
+    }
+    return missing;
   }
 }

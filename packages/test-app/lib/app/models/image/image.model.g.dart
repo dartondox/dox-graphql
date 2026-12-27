@@ -8,7 +8,8 @@ part of 'image.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class ImageGenerator extends Model<Image> {
+class ImageGenerator extends Model<Image>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -150,5 +151,68 @@ class ImageGenerator extends Model<Image> {
       ..createdAt = o.createdAt
       ..updatedAt = o.updatedAt;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Image) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    Image instance = this as Image;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('url')) {
+      w.key('url');
+      w.string(instance.url);
+    }
+    if (all || !hide.contains('imageable_id')) {
+      w.key('imageable_id');
+      w.integer(instance.imageableId);
+    }
+    if (all || !hide.contains('imageable_type')) {
+      w.key('imageable_type');
+      w.string(instance.imageableType);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.dateTime(instance.createdAt);
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.dateTime(instance.updatedAt);
+    }
+    w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Image || hide.contains(key)) {
+      return missing;
+    }
+    Image instance = this as Image;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'url':
+        return instance.url;
+      case 'imageable_id':
+        return instance.imageableId;
+      case 'imageable_type':
+        return instance.imageableType;
+      case 'created_at':
+        return instance.createdAt?.toIso8601String();
+      case 'updated_at':
+        return instance.updatedAt?.toIso8601String();
+    }
+    return missing;
   }
 }
