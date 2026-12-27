@@ -8,7 +8,7 @@ part of 'doc.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class DocGenerator extends Model<Doc> {
+class DocGenerator extends Model<Doc> implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -202,5 +202,83 @@ class DocGenerator extends Model<Doc> {
       ..createdAt = o.createdAt
       ..updatedAt = o.updatedAt;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Doc) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    Doc instance = this as Doc;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('title')) {
+      w.key('title');
+      w.string(instance.title);
+    }
+    if (all || !hide.contains('owner')) {
+      w.key('owner');
+      w.string(instance.owner);
+    }
+    if (all || !hide.contains('account_id')) {
+      w.key('account_id');
+      w.integer(instance.accountId);
+    }
+    if (all || !hide.contains('parent_id')) {
+      w.key('parent_id');
+      w.integer(instance.parentId);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.dateTime(instance.createdAt);
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.dateTime(instance.updatedAt);
+    }
+    List<String> preload = getPreload();
+    if (preload.contains('parent') && (all || !hide.contains('parent'))) {
+      w.key('parent');
+      w.value(instance.parent);
+    }
+    if (preload.contains('child') && (all || !hide.contains('child'))) {
+      w.key('child');
+      w.value(instance.child);
+    }
+    w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Doc || hide.contains(key)) {
+      return missing;
+    }
+    Doc instance = this as Doc;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'title':
+        return instance.title;
+      case 'owner':
+        return instance.owner;
+      case 'account_id':
+        return instance.accountId;
+      case 'parent_id':
+        return instance.parentId;
+      case 'created_at':
+        return instance.createdAt?.toIso8601String();
+      case 'updated_at':
+        return instance.updatedAt?.toIso8601String();
+    }
+    return missing;
   }
 }

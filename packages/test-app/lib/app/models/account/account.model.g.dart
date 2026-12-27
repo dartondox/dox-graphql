@@ -8,7 +8,8 @@ part of 'account.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class AccountGenerator extends Model<Account> {
+class AccountGenerator extends Model<Account>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -169,5 +170,73 @@ class AccountGenerator extends Model<Account> {
       ..createdAt = o.createdAt
       ..updatedAt = o.updatedAt;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Account) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    Account instance = this as Account;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('name')) {
+      w.key('name');
+      w.string(instance.name);
+    }
+    if (all || !hide.contains('email')) {
+      w.key('email');
+      w.string(instance.email);
+    }
+    if (all || !hide.contains('secret')) {
+      w.key('secret');
+      w.string(instance.secret);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.dateTime(instance.createdAt);
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.dateTime(instance.updatedAt);
+    }
+    List<String> preload = getPreload();
+    if (preload.contains('docs') && (all || !hide.contains('docs'))) {
+      w.key('docs');
+      w.value(instance.docs);
+    }
+    w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Account || hide.contains(key)) {
+      return missing;
+    }
+    Account instance = this as Account;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'name':
+        return instance.name;
+      case 'email':
+        return instance.email;
+      case 'secret':
+        return instance.secret;
+      case 'created_at':
+        return instance.createdAt?.toIso8601String();
+      case 'updated_at':
+        return instance.updatedAt?.toIso8601String();
+    }
+    return missing;
   }
 }

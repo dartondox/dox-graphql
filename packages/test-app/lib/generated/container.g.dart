@@ -22,7 +22,8 @@ import 'package:dox_graphql_test_app/app/models/tag/tag.model.dart' as i12;
 import 'package:dox_graphql_test_app/app/models/user/user.model.dart' as i13;
 
 /// Puts every class of the app into the container: the
-/// `@Inject()` classes, routers, providers and model binders.
+/// `@Inject()` classes, routers, providers, model binders and the
+/// JSON writers of the `@Serialize()` classes.
 /// Use it in `AppConfig(container: registerContainer)`.
 void registerContainer(IocContainer c) {
   c.singleton<i1.BookRepository>((IocContainer c) => i1.BookRepository());

@@ -24,7 +24,7 @@ set -euo pipefail
 
 # Each line: the repo, then package:folder for each package in it.
 siblings=(
-  "dox dox_annotation:packages/dox-annotation dox_builder:packages/dox-builder dox_cache:packages/dox-cache dox_core:packages/dox-core"
+  "dox dox_annotation:packages/dox-annotation dox_builder:packages/dox-builder dox_cache:packages/dox-cache dox_core:packages/dox-core dox_convert:packages/dox-convert"
   "dox-validation dox_validation:."
   "dox-openapi dox_openapi:."
   "ioredis ioredis:."
@@ -77,6 +77,11 @@ for entry in "${siblings[@]}"; do
     # the repo moved its package into packages/<repo> (a pub workspace)
     if [ "${p#*:}" = . ] && [ -f "$dir/packages/$repo/pubspec.yaml" ]; then
       path="$dir/packages/$repo"
+    fi
+    # not on every branch: dox_convert is new in 3.3
+    if [ ! -f "$path/pubspec.yaml" ] && [ "${p%%:*}" = dox_convert ]; then
+      echo "${p%%:*}: not in $dir"
+      continue
     fi
     out+="
   ${p%%:*}:

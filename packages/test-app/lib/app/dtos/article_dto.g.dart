@@ -11,10 +11,15 @@ part of 'article_dto.dart';
 /// The checks, the converter and the JSON Schema of [ArticleDto].
 const DtoSchema<ArticleDto> $ArticleDtoDto = _$ArticleDtoDto();
 
-class _$ArticleDtoDto extends DtoSchema<ArticleDto> {
+class _$ArticleDtoDto extends DtoSchema<ArticleDto>
+    implements JsonObjectWriter, JsonObjectReader {
   const _$ArticleDtoDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>['title']);
+  static final JsonRun _titleKey = JsonRun('{"title":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => ArticleDto;
@@ -26,31 +31,60 @@ class _$ArticleDtoDto extends DtoSchema<ArticleDto> {
   bool get usesRequiredWhen => false;
 
   @override
-  ArticleDto? convert(Object? input, DtoState s, List<Object> p) {
+  ArticleDto? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // title: String
-    Object? c0;
-    c0 = s.string(s.read(input, 'title'), p, 'title', _m);
-    if (c0 == null || c0 is Undefined) s.required(p, 'title', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (s.issues.length != e) return null;
-    return ArticleDto(title: c0 as String);
+    Object? title = state.string(
+      state.read(input, 'title'),
+      path,
+      'title',
+      _messages,
+    );
+    if (title == null || title is Undefined)
+      state.required(path, 'title', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (state.issues.length != issuesBefore) return null;
+    return ArticleDto(title: title as String);
   }
 
   @override
-  ArticleDto fromMap(Map<String, dynamic> m) {
-    return ArticleDto(title: m['title'] as String);
+  ArticleDto? readObject(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? title = undefined;
+    for (
+      int $at = $reader.firstKey(_jsonKeys);
+      $at != JsonKeys.end;
+      $at = $reader.nextKey(_jsonKeys, $at)
+    ) {
+      switch ($at) {
+        case 0:
+          title = state.string($reader.string(), path, 'title', _messages);
+        default:
+          $reader.skip();
+      }
+    }
+    if (title == null || title is Undefined) $reader.giveUp();
+    $reader.end();
+    return ArticleDto(title: title as String);
   }
 
   @override
-  Map<String, dynamic> toMap(ArticleDto o) {
-    String f0 = o.title;
-    return <String, dynamic>{'title': f0};
+  ArticleDto fromMap(Map<String, dynamic> map) {
+    return ArticleDto(title: map['title'] as String);
   }
+
+  @override
+  Map<String, dynamic> toMap(ArticleDto dto) {
+    return <String, dynamic>{'title': dto.title};
+  }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeArticleDto(object as ArticleDto, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -63,4 +97,22 @@ class _$ArticleDtoDto extends DtoSchema<ArticleDto> {
       'required': <dynamic>['title'],
     };
   }
+}
+
+/// Writes the JSON of [ArticleDto], as `toMap()` gives it.
+void $writeArticleDto(ArticleDto dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x22656c746974227b);
+    writer.word(at + 8, 0x223a);
+    at += 10;
+    at = writer.putText(at, dto.title);
+    writer.word(at, 0x7d22);
+    at += 2;
+    writer.end(at);
+    return;
+  }
+  writer.run(_$ArticleDtoDto._titleKey);
+  writer.string(dto.title);
+  writer.run(_$ArticleDtoDto._end);
 }

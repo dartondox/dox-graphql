@@ -1,5 +1,4 @@
-import 'dart:convert';
-
+import 'package:dox_convert/dox_convert.dart';
 import 'package:gql/ast.dart';
 import 'package:gql/language.dart';
 import 'package:meta/meta.dart';
