@@ -100,46 +100,202 @@ class _$CreateBookDto extends DtoSchema<CreateBook>
 
   @override
   CreateBook? readObject(JsonBodyReader $reader, DtoState state) {
-    const List<Object> path = <Object>[];
-    Object? title = undefined;
-    Object? authorId = undefined;
+    String? title;
+    int? authorId;
     Object? genre = undefined;
-    for (
-      int $at = $reader.firstKey(_jsonKeys);
-      $at != JsonKeys.end;
-      $at = $reader.nextKey(_jsonKeys, $at)
-    ) {
-      switch ($at) {
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.wordAt($p) == 0x3a22656c74697422 &&
+          $reader.wordAt($p + 1) == 0x203a22656c746974) {
+        $p += 9;
+      } else if ($reader.wordAt($p) == 0x3a22656c74697422) {
+        $p += 8;
+      } else {
+        break inOrder;
+      }
+      if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+        title = $reader.textAt($p + 1);
+        $p = $reader.to;
+      } else {
+        $reader.here = $p;
+        title = _read0($reader, state);
+        $p = $reader.here;
+      }
+      $last = 1;
+      if ($reader.wordAt($p) == 0x726f68747561222c &&
+          $reader.wordAt($p + 5) == 0x3a2264695f726f68) {
+        $p += 13;
+      } else if ($reader.wordAt($p) == 0x6f6874756122202c &&
+          $reader.wordAt($p + 7) == 0x203a2264695f726f) {
+        $p += 15;
+      } else {
+        break inOrder;
+      }
+      {
+        int $value = $reader.integerAt($p);
+        if ($reader.to != 0) {
+          authorId = $value;
+          $p = $reader.to;
+        } else {
+          $reader.here = $p;
+          authorId = _read1($reader, state);
+          $p = $reader.here;
+        }
+      }
+      $last = 2;
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x2265726e6567222c &&
+            $reader.wordAt($p + 1) == 0x3a2265726e656722) {
+          $p += 9;
+        } else if ($reader.wordAt($p) == 0x65726e656722202c &&
+            $reader.wordAt($p + 3) == 0x203a2265726e6567) {
+          $p += 11;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          genre = _read2($reader, state);
+          $p = $reader.here;
+          $last = 3;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, title, authorId, genre);
+    }
+    return _readRest($reader, state, $last, $p, title, authorId, genre);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static CreateBook? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    String? title,
+    int? authorId,
+    Object? genre,
+  ) {
+    _$CreateBookDraft $o = _$CreateBookDraft()
+      ..title = title
+      ..authorId = authorId
+      ..genre = genre;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
         case 0:
-          title = state.string($reader.string(), path, 'title', _messages);
-        case 1:
-          authorId = state.integer(
-            $reader.integer(),
-            path,
-            'author_id',
-            _messages,
-          );
-        case 2:
-          genre = state.enumName(
-            $reader.string(),
-            path,
-            'genre',
-            _messages,
-            const <String>['novel', 'poetry'],
-          );
-          if (genre is String) {
-            genre = switch (genre) {
-              'novel' => Genre.novel,
-              _ => Genre.poetry,
-            };
+          if ($reader.wordAt($p) == 0x3a22656c74697422) {
+            int $at = $reader.spaceAt($p + 8);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.title = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 1;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
           }
-          if (genre is Invalid) $reader.giveUp();
+        case 1:
+          if ($reader.wordAt($p) == 0x5f726f6874756122 &&
+              $reader.wordAt($p + 4) == 0x3a2264695f726f68) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.authorId = $value;
+                $p = $reader.to;
+                $last = 2;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x3a2265726e656722) {
+            int $at = $reader.spaceAt($p + 8);
+            $reader.here = $at;
+            $o.genre = _read2($reader, state);
+            $p = $reader.here;
+            $last = 3;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.title = _read0($reader, state);
+        case 1:
+          $o.authorId = _read1($reader, state);
+        case 2:
+          $o.genre = _read2($reader, state);
         default:
           $reader.skip();
       }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
     }
+    return _make($reader, state, $o.title, $o.authorId, $o.genre);
+  }
+
+  static String _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? title;
+    title = state.string($reader.string(), path, 'title', _messages);
     if (title == null || title is Undefined) $reader.giveUp();
+
+    return title as String;
+  }
+
+  static int _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? authorId;
+    authorId = state.integer($reader.integer(), path, 'author_id', _messages);
     if (authorId == null || authorId is Undefined) $reader.giveUp();
+
+    return authorId as int;
+  }
+
+  static Object? _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? genre;
+    genre = state.enumName(
+      $reader.string(),
+      path,
+      'genre',
+      _messages,
+      const <String>['novel', 'poetry'],
+    );
+    if (genre is String) {
+      genre = switch (genre) {
+        'novel' => Genre.novel,
+        _ => Genre.poetry,
+      };
+    }
+    if (genre is Invalid) $reader.giveUp();
+
+    return genre;
+  }
+
+  @pragma('vm:prefer-inline')
+  static CreateBook? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? title,
+    Object? authorId,
+    Object? genre,
+  ) {
+    const List<Object> path = <Object>[];
+    if (title == null) $reader.giveUp();
+    if (authorId == null) $reader.giveUp();
     $reader.end();
     int issuesBefore = state.issues.length;
     if (title is String) {
@@ -199,6 +355,7 @@ class _$CreateBookDto extends DtoSchema<CreateBook>
         'author_id': <String, dynamic>{'type': 'integer'},
         'genre': <String, dynamic>{
           'type': <dynamic>['string', 'null'],
+          'title': 'Genre',
           'enum': <dynamic>['novel', 'poetry'],
         },
       },
@@ -237,4 +394,11 @@ void $writeCreateBook(CreateBook dto, JsonWriter writer) {
   writer.run(_$CreateBookDto._genreKey);
   writer.string(dto.genre?.name);
   writer.run(_$CreateBookDto._end);
+}
+
+/// The values of a [CreateBook] while its JSON is read.
+final class _$CreateBookDraft {
+  String? title;
+  int? authorId;
+  Object? genre = undefined;
 }

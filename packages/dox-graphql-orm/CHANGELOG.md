@@ -1,3 +1,7 @@
+## Unreleased
+
+- The package accepts dox_graphql 0.1.0.
+
 ## 0.0.2
 
 - The package accepts each 0.0.x version of dox_graphql. Before, it
