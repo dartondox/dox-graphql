@@ -68,9 +68,24 @@ class AccountGenerator extends Model<Account>
   @override
   Account fromMap(Map<String, dynamic> m) => Account()
     ..id = m['id'] as int?
-    ..name = m['name'] as String?
-    ..email = m['email'] as String?
-    ..secret = m['secret'] as String?
+    ..name = switch (m['name']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
+    ..email = switch (m['email']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
+    ..secret = switch (m['secret']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..createdAt = switch (m['created_at']) {
       DateTime? v => v,
       Object? v => DateTime.parse(v as String),
@@ -128,6 +143,13 @@ class AccountGenerator extends Model<Account>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'name': String,
+    'email': String,
+    'secret': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Account instance = this as Account;
     switch (column) {
@@ -136,14 +158,17 @@ class AccountGenerator extends Model<Account>
         instance.id = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.name = value;
         return true;
       case 'email':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.email = value;
         return true;
       case 'secret':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.secret = value;
         return true;

@@ -52,7 +52,12 @@ class NoteGenerator extends Model<Note> implements JsonWritable, JsonReadable {
   @override
   Note fromMap(Map<String, dynamic> m) => Note()
     ..id = m['id'] as int?
-    ..title = m['title'] as String?
+    ..title = switch (m['title']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..userId = m['user_id'] as int?
     ..createdAt = switch (m['created_at']) {
       DateTime? v => v,
@@ -103,6 +108,11 @@ class NoteGenerator extends Model<Note> implements JsonWritable, JsonReadable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'title': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Note instance = this as Note;
     switch (column) {
@@ -111,6 +121,7 @@ class NoteGenerator extends Model<Note> implements JsonWritable, JsonReadable {
         instance.id = value;
         return true;
       case 'title':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.title = value;
         return true;

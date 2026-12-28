@@ -67,7 +67,12 @@ class CommentGenerator extends Model<Comment>
   @override
   Comment fromMap(Map<String, dynamic> m) => Comment()
     ..id = m['id'] as int?
-    ..body = m['body'] as String?
+    ..body = switch (m['body']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..postId = m['post_id'] as int?
     ..createdAt = switch (m['created_at']) {
       DateTime? v => v,
@@ -123,6 +128,9 @@ class CommentGenerator extends Model<Comment>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{'body': String};
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Comment instance = this as Comment;
     switch (column) {
@@ -131,6 +139,7 @@ class CommentGenerator extends Model<Comment>
         instance.id = value;
         return true;
       case 'body':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.body = value;
         return true;

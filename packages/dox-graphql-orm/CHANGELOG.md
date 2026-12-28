@@ -1,6 +1,7 @@
-## Unreleased
+## 0.1.0
 
-- The package accepts dox_graphql 0.1.0.
+- Changed: the package needs `dox_graphql` 0.1.0 and `dox_orm` 3.3.0 or later.
+- To get this version, change the constraint in your `pubspec.yaml` to `dox_graphql_orm: ^0.1.0`. The constraint `^0.0.2` does not accept it.
 
 ## 0.0.2
 

@@ -54,9 +54,19 @@ class ImageGenerator extends Model<Image>
   @override
   Image fromMap(Map<String, dynamic> m) => Image()
     ..id = m['id'] as int?
-    ..url = m['url'] as String?
+    ..url = switch (m['url']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..imageableId = m['imageable_id'] as int?
-    ..imageableType = m['imageable_type'] as String?
+    ..imageableType = switch (m['imageable_type']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..createdAt = switch (m['created_at']) {
       DateTime? v => v,
       Object? v => DateTime.parse(v as String),
@@ -109,6 +119,12 @@ class ImageGenerator extends Model<Image>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'url': String,
+    'imageable_type': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Image instance = this as Image;
     switch (column) {
@@ -117,6 +133,7 @@ class ImageGenerator extends Model<Image>
         instance.id = value;
         return true;
       case 'url':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.url = value;
         return true;
@@ -125,6 +142,7 @@ class ImageGenerator extends Model<Image>
         instance.imageableId = value;
         return true;
       case 'imageable_type':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.imageableType = value;
         return true;
