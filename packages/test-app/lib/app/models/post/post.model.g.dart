@@ -110,11 +110,26 @@ class PostGenerator extends Model<Post> implements JsonWritable, JsonReadable {
   @override
   Post fromMap(Map<String, dynamic> m) => Post()
     ..id = m['id'] as int?
-    ..title = m['title'] as String?
-    ..body = m['body'] as String?
+    ..title = switch (m['title']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
+    ..body = switch (m['body']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..userId = m['user_id'] as int?
     ..status = _statusCast.get(m['status'])
-    ..internalNote = m['internal_note'] as String?
+    ..internalNote = switch (m['internal_note']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..createdAt = switch (m['created_at']) {
       DateTime? v => v,
       Object? v => DateTime.parse(v as String),
@@ -187,6 +202,13 @@ class PostGenerator extends Model<Post> implements JsonWritable, JsonReadable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'title': String,
+    'body': String,
+    'internal_note': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Post instance = this as Post;
     switch (column) {
@@ -195,10 +217,12 @@ class PostGenerator extends Model<Post> implements JsonWritable, JsonReadable {
         instance.id = value;
         return true;
       case 'title':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.title = value;
         return true;
       case 'body':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.body = value;
         return true;
@@ -211,6 +235,7 @@ class PostGenerator extends Model<Post> implements JsonWritable, JsonReadable {
         instance.status = value;
         return true;
       case 'internal_note':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.internalNote = value;
         return true;

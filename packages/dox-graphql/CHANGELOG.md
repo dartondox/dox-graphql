@@ -1,7 +1,8 @@
-## Unreleased
+## 0.1.0
 
 - Faster: the package now uses the JSON code of `dox_convert`, which is faster than `dart:convert`. The results and the errors do not change.
 - This package now depends on `dox_convert`.
+- To get this version, change the constraint in your `pubspec.yaml` to `dox_graphql: ^0.1.0`. The constraint `^0.0.2` does not accept it.
 
 ## 0.0.2
 

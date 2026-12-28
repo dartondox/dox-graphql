@@ -69,7 +69,12 @@ class ArticleGenerator extends Model<Article>
   @override
   Article fromMap(Map<String, dynamic> m) => Article()
     ..id = m['id'] as int?
-    ..title = m['title'] as String?
+    ..title = switch (m['title']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..userId = m['user_id'] as int?
     ..deletedAt = switch (m['deleted_at']) {
       DateTime? v => v,
@@ -132,6 +137,11 @@ class ArticleGenerator extends Model<Article>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'title': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Article instance = this as Article;
     switch (column) {
@@ -140,6 +150,7 @@ class ArticleGenerator extends Model<Article>
         instance.id = value;
         return true;
       case 'title':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.title = value;
         return true;

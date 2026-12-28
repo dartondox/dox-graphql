@@ -1,6 +1,6 @@
 name: dox_graphql_builder
 description: 'The build_runner builder of dox_graphql: it makes the GraphQL schema of a Dox app from @GraphQL, @GraphQLQuery and @GraphQLMutation.'
-version: 0.0.1
+version: 0.1.0
 homepage: https://dartondox.dev
 repository: https://github.com/dartondox/dox-graphql
 
@@ -13,7 +13,7 @@ dependencies:
   build: ^5.0.0
   dart_style: ^3.1.14
   # DtoReader: the keys and types of @Dto classes
-  dox_builder: ^3.2.2
+  dox_builder: ^3.3.0
   glob: ^2.2.0
   source_gen: ^4.3.1
 
@@ -22,8 +22,8 @@ dev_dependencies:
   # the tests read the real Policy class
   dox_auth: ^3.2.2
   # the tests read the real annotations
-  dox_graphql: '>=0.0.1 <0.2.0'
-  dox_orm: ^3.2.3
+  dox_graphql: ^0.1.0
+  dox_orm: ^3.3.0
   lints: ^6.1.0
   # the tests read the build warnings
   logging: ^1.3.0

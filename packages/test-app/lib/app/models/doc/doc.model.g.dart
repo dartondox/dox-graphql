@@ -88,8 +88,18 @@ class DocGenerator extends Model<Doc> implements JsonWritable, JsonReadable {
   @override
   Doc fromMap(Map<String, dynamic> m) => Doc()
     ..id = m['id'] as int?
-    ..title = m['title'] as String?
-    ..owner = m['owner'] as String?
+    ..title = switch (m['title']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
+    ..owner = switch (m['owner']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..accountId = m['account_id'] as int?
     ..parentId = m['parent_id'] as int?
     ..createdAt = switch (m['created_at']) {
@@ -155,6 +165,12 @@ class DocGenerator extends Model<Doc> implements JsonWritable, JsonReadable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'title': String,
+    'owner': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Doc instance = this as Doc;
     switch (column) {
@@ -163,10 +179,12 @@ class DocGenerator extends Model<Doc> implements JsonWritable, JsonReadable {
         instance.id = value;
         return true;
       case 'title':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.title = value;
         return true;
       case 'owner':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.owner = value;
         return true;

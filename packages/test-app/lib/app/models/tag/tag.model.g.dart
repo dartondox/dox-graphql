@@ -51,7 +51,12 @@ class TagGenerator extends Model<Tag> implements JsonWritable, JsonReadable {
   @override
   Tag fromMap(Map<String, dynamic> m) => Tag()
     ..id = m['id'] as int?
-    ..name = m['name'] as String?
+    ..name = switch (m['name']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..createdAt = switch (m['created_at']) {
       DateTime? v => v,
       Object? v => DateTime.parse(v as String),
@@ -98,6 +103,9 @@ class TagGenerator extends Model<Tag> implements JsonWritable, JsonReadable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{'name': String};
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Tag instance = this as Tag;
     switch (column) {
@@ -106,6 +114,7 @@ class TagGenerator extends Model<Tag> implements JsonWritable, JsonReadable {
         instance.id = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.name = value;
         return true;

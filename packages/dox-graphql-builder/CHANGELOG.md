@@ -1,3 +1,8 @@
+## 0.1.0
+
+- Changed: the package needs `dox_builder` 3.3.0 or later.
+- To get this version, change the constraint in your `pubspec.yaml` to `dox_graphql_builder: ^0.1.0`. The constraint `^0.0.1` does not accept it.
+
 ## 0.0.1
 
 - Reads the operation annotations of a model: `@GraphQLAll`,

@@ -54,7 +54,12 @@ class ProfileGenerator extends Model<Profile>
   @override
   Profile fromMap(Map<String, dynamic> m) => Profile()
     ..id = m['id'] as int?
-    ..bio = m['bio'] as String?
+    ..bio = switch (m['bio']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..userId = m['user_id'] as int?
     ..memberId = m['member_id'] as int?
     ..createdAt = switch (m['created_at']) {
@@ -109,6 +114,9 @@ class ProfileGenerator extends Model<Profile>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{'bio': String};
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Profile instance = this as Profile;
     switch (column) {
@@ -117,6 +125,7 @@ class ProfileGenerator extends Model<Profile>
         instance.id = value;
         return true;
       case 'bio':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.bio = value;
         return true;

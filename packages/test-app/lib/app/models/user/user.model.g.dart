@@ -92,8 +92,18 @@ class UserGenerator extends Model<User> implements JsonWritable, JsonReadable {
   @override
   User fromMap(Map<String, dynamic> m) => User()
     ..id = m['id'] as int?
-    ..name = m['name'] as String?
-    ..password = m['password'] as String?
+    ..name = switch (m['name']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
+    ..password = switch (m['password']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..createdAt = switch (m['created_at']) {
       DateTime? v => v,
       Object? v => DateTime.parse(v as String),
@@ -154,6 +164,12 @@ class UserGenerator extends Model<User> implements JsonWritable, JsonReadable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'name': String,
+    'password': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     User instance = this as User;
     switch (column) {
@@ -162,10 +178,12 @@ class UserGenerator extends Model<User> implements JsonWritable, JsonReadable {
         instance.id = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.name = value;
         return true;
       case 'password':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.password = value;
         return true;
